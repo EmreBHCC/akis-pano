@@ -212,12 +212,15 @@ store.replaceState(ws);           // geri alınamaz; geçmişi sıfırlar (yükl
 
 ### Eylemler
 
+Eylem düz nesnedir: `{ type: "<eylem>", ...yük alanları }` (örn. `{type: "card/move", cardId, toColumnId}`).
+Bu yüzden yükte `type` adlı alan olamaz; sütun türü `columnType` alanıyla gelir.
+
 | type | yük | etki / hata |
 | --- | --- | --- |
 | `board/add` | `{name, template, color}` | şablondan pano; `id` döner. `template`: `kisisel`, `yazilim`, `bos` |
 | `board/update` | `{boardId, patch: {name?, color?, strictWip?, archived?}}` | |
 | `board/delete` | `{boardId}` | pano ve kartları silinir |
-| `column/add` | `{boardId, name, type, index?, wipLimit?, policy?}` | `COLUMN_ORDER` |
+| `column/add` | `{boardId, name, columnType, index?, wipLimit?, policy?}` | `COLUMN_ORDER` |
 | `column/update` | `{boardId, columnId, patch: {name?, type?, wipLimit?, policy?}}` | `COLUMN_ORDER`, `LAST_DONE` |
 | `column/move` | `{boardId, columnId, toIndex}` | `COLUMN_ORDER` |
 | `column/delete` | `{boardId, columnId, moveCardsTo?}` | kart varsa (arşivli dahil) ve `moveCardsTo` yoksa `COLUMN_NOT_EMPTY`; taşınan kartlara `history` girişi; sütun `removedColumns`'a; son `done` ise `LAST_DONE` |

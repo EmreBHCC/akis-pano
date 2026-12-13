@@ -20,6 +20,7 @@ kodu alt ajanlar yazar. "Başarısız test" adımı = görevin kendi birim testl
 - ES modülü yok, npm yok, dış URL yok, `alert/confirm/prompt` yok, `Math.random` core ve seed'de yok (seed deterministik).
 - Arayüz metinleri Türkçe ve doğru imlalı (ç, ğ, ı, İ, ö, ş, ü).
 - Node testleri `TZ=Europe/Istanbul` ile koşar (`node --test` öncesi ortam değişkeni; PowerShell'de `$env:TZ='Europe/Istanbul'`).
+  Node 22'de dizin argümanı çalışmaz: `node --test test/core/*.test.mjs` biçiminde glob ver.
 - Headless Chrome: `C:/Program Files/Google/Chrome/Application/chrome.exe`, `--remote-debugging-pipe`; profil dizini **mutlak yol**,
   Chrome'dan önce oluşturulur, iş bitince silinir; açtığın Chrome süreçlerini kapat. Başkasının Chrome'una dokunma.
 - Git: yalnız kendi yollarını ekle ve commit'le: `git add <yolların>` sonra `git commit -m "<mesaj>" -- <yolların>`.
@@ -98,7 +99,7 @@ Görev 4, `css/board.css` ve `css/metrics.css`'i yalnız başlık yorumlu boş d
   Node'da `require('./js/core/<ad>.js')`.
 
 - [ ] Step 1: `test/core/` altında §2-§6'nın her fonksiyonu için önce başarısız testleri yaz (elle hesaplanmış küçük fikstürler).
-- [ ] Step 2: `$env:TZ='Europe/Istanbul'; node --test test/core/` → FAIL gör.
+- [ ] Step 2: `$env:TZ='Europe/Istanbul'; node --test test/core/*.test.mjs` → FAIL gör.
 - [ ] Step 3: Dosyaları §0 kalıbıyla yaz; testler geçene dek uygula. `dispatch` hiçbir girdide fırlatmaz (try/catch + doğrulama).
 - [ ] Step 4: Her modül bitince commit (`akis: core <modul>`).
 - [ ] Step 5: `gates/a` varsa `node tools/kapi.mjs --only A` koş; A14/A15 dışındaki A kapılarının PASS olması hedef.
