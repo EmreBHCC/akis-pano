@@ -68,9 +68,12 @@
     var titleInput = h('input.drawer__title-input', {
       type: 'text', value: card.title, 'data-role': 'drawer-title', 'aria-label': 'Kart başlığı', maxlength: '200'
     });
+    var saved = false;
     function saveTitle() {
+      if (saved) return;
       var v = titleInput.value.trim();
       if (v === card.title) return;
+      saved = true;
       if (!v) { titleInput.value = card.title; return; }
       update({ title: v });
     }
