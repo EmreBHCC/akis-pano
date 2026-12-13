@@ -23,9 +23,9 @@ Ana oturum (Sky) kod yazmadı: sözleşme, plan, dağıtım, kapı çıktısı. 
 | 2 | Kalıcılık + örnek veri | `11e5d73`, `946ab75`, `38441f4` |
 | 3 | Görsel sistem | `d0a4fe4` |
 | 4 | Kabuk | `fe4a406`, `2ad915a` |
-| 5 | Pano ekranı | (sürüyor) |
-| 6 | Genel bakış + ölçümler | (sürüyor) |
-| 7 | Bütünleştirme | (bekliyor) |
+| 5 | Pano ekranı | `802d2e1`, `2f2bc80`, `8fab715` |
+| 6 | Genel bakış + ölçümler | `193af87` |
+| 7 | Bütünleştirme | yapılmadı (Emre'nin bütçe kararıyla kapanış; kapılar zaten 37/37) |
 
 ## Sapmalar
 
@@ -58,7 +58,18 @@ Düzeltmeyi kodu yazan ajan değil Sky yaptı (ölçen ≠ üreten).
 
 ## Denetim
 
-(Görev 7 sonunda doldurulacak: komut, commit, tarih, kapı tablosu, C kapılarının kanıtı.)
+Komut `node tools/kapi.mjs`, commit `37a5544`, 2026-12-14 ~01:50: **PASS 37 · FAIL 0 · SKIP 0** (42,1 sn).
+Ayrıntılı tablo `reports/gates.md` (commit'lenmez; aynı komutla yeniden üretilir). Öne çıkanlar:
+
+- A1-A19 çekirdek değişmezleri; K0 dondurma denetimi (2 kapı düzeltmesi kayıtlı).
+- B2 kullanıcı cümlesi: yeni pano → kart → Yapılıyor → kişisel WIP 9 → 10 → Bitti → bu haftanın verimi 0 → 1.
+- B11 400 kart en iyi 15 ms (eşik 1000); B12 sürüklemede en büyük kayma 0,00 px; B6 en düşük kontrast 4,85.
+- C1 16 metrik, C2 3 pano × 93 değer, C3 33 kart × 9 yaş rozeti bağımsız referansa eşit; C4 80 bilinçli bozulmanın hepsi yakalandı.
+
+**Yapılmayanlar (bütçe nedeniyle, açık):** bağımsız "ne patlatır" incelemesi; sütun menüsü, pano ayarları ve
+arşiv sekmesi yazıldı ama kapısız ve elle denenmedi; dokunmatik uzun basış sürüklemesi denenmedi; koyu tema ve
+375 px pano ekranı yalnız B6/B7 ile ölçüldü, göz ile bakılmadı; acil kulvarı acil kartı olmayan sütunlarda da boş
+yer kaplıyor; ikon setinde chevron/kebab yok (metin ve satır içi SVG ile geçildi).
 
 ## Açık kalan
 
