@@ -56,10 +56,14 @@
       try { obj = JSON.parse(raw); }
       catch (e) { return { ok: false, errors: ['JSON okunamadı: ' + (e && e.message ? e.message : e)] }; }
       var m = model();
-      var r = m.migrate(obj);
+      var r;
+      try { r = m.migrate(obj); }
+      catch (e) { return { ok: false, errors: ['Veri biçimi geçersiz: ' + (e && e.message ? e.message : e)] }; }
       if (!r || !r.ok) return { ok: false, errors: (r && r.errors && r.errors.length) ? r.errors : ['Veri okunamadı'] };
       if (typeof m.validateWorkspace === 'function') {
-        var v = m.validateWorkspace(r.workspace);
+        var v;
+        try { v = m.validateWorkspace(r.workspace); }
+        catch (e) { return { ok: false, errors: ['Veri doğrulanamadı: ' + (e && e.message ? e.message : e)] }; }
         if (v && !v.ok) return { ok: false, errors: v.errors };
       }
       return { ok: true, workspace: r.workspace };
