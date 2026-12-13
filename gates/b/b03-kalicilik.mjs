@@ -30,6 +30,7 @@ export async function run() {
     const d = deepDiff(before, after);
     check(!d, `yenilemeden sonra localStorage değişti: ${d && d.path}: önce ${show(d && d.b)} / sonra ${show(d && d.a)}`);
     const dom = await p.eval(`(document.querySelector('[data-card-id="${pick.card.id}"]')||{getAttribute:()=>null}).getAttribute('data-column-id')`);
+    check(dom !== null, `yenilemeden sonra [data-card-id="${pick.card.id}"] DOM'da yok`);
     check(dom === pick.to, `kart yenilemeden sonra ${dom} sütununda (beklenen ${pick.to}, eski ${pick.from})`);
     const st = (await state(p)).cards.find((c) => c.id === pick.card.id);
     check(st && st.columnId === pick.to && st.title === 'Kalıcılık denemesi', `yenilenmiş durumda kart: ${show(st && { col: st.columnId, title: st.title })}`);
