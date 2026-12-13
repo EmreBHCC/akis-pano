@@ -41,7 +41,7 @@
     var cls = 'badge' + (risk === 'overdue' ? ' badge--late' : risk === 'risk' ? ' badge--warn' : '');
     var label = (risk && RISK_TEXT[risk] ? RISK_TEXT[risk] + ' · ' : '') + fmt.day(card.due);
     return h('span', {
-      class: cls, 'data-role': 'due', 'data-risk': risk || 'ok',
+      class: cls, 'data-role': 'due', 'data-risk': risk || null,
       title: 'Son tarih ' + fmt.dayLong(card.due) + '. ' + (risk ? RISK_HINT[risk] : '')
     }, label);
   }
