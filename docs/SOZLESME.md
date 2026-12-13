@@ -169,6 +169,14 @@ Yardımcı: `columnType(board, colId)` → sütunlarda ya da `removedColumns`'ta
   ortalaması (yoksa null); `prevAvg`: önceki 4 haftada bitenlerin ortalaması (yoksa null);
   `blockedNow`: şu an engelli arşivlenmemiş kart sayısı. Arşivlenmemiş tüm panolar.
 
+**Netleştirmeler (kapı dondurulmadan önce, 2026-12-14):**
+- `avgCycle`/`prevAvg` yuvarlanmaz (ham ondalık); yuvarlama yalnız görünen metinde.
+- `attention` tür içi sıra: panolar `ws.boards` sırasıyla, sütunlar pano sırasıyla, kartlar `ws.cards` sırasıyla.
+  Kapılar tür içi sırayı denetlemez, yalnız türlerin sırasını ve öğe kümesini.
+- `sweepDone` arşivli panolardaki kartlara da uygulanır.
+- `EXPEDITE_EXCEEDED`: işlemden sonra panodaki acil WIP > 1 ise `card/add`, `card/move`, `card/restore` ve `cls`'yi
+  acile çeviren `card/update` her seferinde döner; arayüz aynı kodu art arda iki kez göstermez.
+
 ## 4. `Akis.forecast` (js/core/forecast.js)
 
 ```js
@@ -269,7 +277,7 @@ Hata kodları: `NOT_FOUND`, `EMPTY_TITLE`, `WIP_STRICT`, `COLUMN_ORDER`, `LAST_D
 ## 7. Kalıcılık
 
 **`Akis.persist` (js/persist/storage.js)**
-- Anahtar `akis-pano:v1`. Bozuk ham veri `akis-pano:bozuk:<ts>` anahtarına aynen kopyalanır.
+- Anahtar `akis-pano:v1`; değeri sarmalayıcısız `JSON.stringify(workspace)`. Bozuk ham veri `akis-pano:bozuk:<ts>` anahtarına aynen kopyalanır.
 - `load()` → `{ status: "ok", workspace } | { status: "empty" } | { status: "corrupt", raw, errors }`.
 - `save(ws)` 300 ms toplu yazar; `flush()` hemen yazar; kota dolarsa `onError("quota")` dinleyicilerini çağırır, fırlatmaz.
 - `exportText(ws)` → girintili JSON metni; `download(ws)` → `akis-yedek-YYYY-MM-DD.json` indirir.
@@ -339,12 +347,15 @@ etiketli kartlar. Tüm zaman damgaları `now`'dan önce. `settings.personalWipLi
 - Başka sekme bildirimi `[data-role="external-change"]`.
 - Genel bakış `[data-view="overview"]`: `[data-metric="personal-wip"][data-value][data-limit]`;
   pano satırı `[data-role="board-row"][data-board-id]` içinde `[data-metric="board-wip"]`,
-  `[data-metric="board-blocked"]`, `[data-metric="board-oldest"]` (en yaşlı WIP kartın yaşı; yoksa `data-value=""`),
-  `[data-metric="board-done-week"]` (bu hafta biten), her biri `data-value`; sparkline `[data-chart="spark"]`;
+  `[data-metric="board-blocked"]` (şu an engelli, yani `blocked !== null`, arşivlenmemiş kart sayısı; sütun türünden bağımsız),
+  `[data-metric="board-oldest"]` (en yaşlı WIP kartın `ageDays`'i; yoksa `data-value=""`),
+  `[data-metric="board-done-week"]` (`doneAt`'ı `now`'ın ISO haftasında olan kartlar, arşivliler dahil), her biri `data-value`;
+  pano satırları yalnız arşivlenmemiş panolar içindir; sparkline `[data-chart="spark"]`;
   dikkat listesi `[data-role="attention"] [data-kind]`; haftalık gözden geçirme `[data-role="week-review"]`
   içinde `[data-metric="week-done"]`, `[data-metric="week-started"]` (`data-value`), `textarea[data-role="week-note"]`.
 - Ölçümler `[data-view="metrics"][data-board-id]`: `[data-metric="cycle-n"|"cycle-p50"|"cycle-p85"|"cycle-p95"][data-value]`
-  (null ise `""`), 12 çubuk `[data-metric="throughput-week"][data-week][data-value]`,
+  (null ise `""`), 12 çubuk `[data-metric="throughput-week"][data-week][data-value]` (DOM'da eskiden yeniye;
+  `data-week` ISO hafta anahtarı, örn. `2026-W51`),
   `[data-metric="flow-efficiency"][data-value]` (oran, 2 ondalık, nokta ile: `"0.42"`; null ise `""`),
   `input[data-role="forecast-n"]` (varsayılan 10), `[data-metric="forecast-p85"][data-value]` (gün; null ise `""`),
   grafikler `svg[data-chart="cycle-scatter"|"throughput"|"cfd"|"aging"]`.
