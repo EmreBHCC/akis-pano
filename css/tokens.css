@@ -1,0 +1,165 @@
+/* Akış · tasarım değişkenleri
+ * Tema: html[data-theme="light"|"dark"] (ya da herhangi bir [data-theme] kapsayıcısı).
+ * Değerler OKLCH'den üretilip sRGB onaltılığa çevrildi (kontrast ölçümü hex ister).
+ * Nötrler vurgu rengine (indigo, ton 276) doğru %1 kroma ile eğik; vurgu yalnız eylem, seçim, odak içindir.
+ * Grafik renkleri (--chart-*) arayüz vurgusundan ayrı bir ailedir.
+ */
+
+/* ---- Tema bağımsız ---- */
+:root {
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --fs-xs: 0.75rem;   /* 12 */
+  --fs-sm: 0.8125rem; /* 13 */
+  --fs-md: 0.875rem;  /* 14 */
+  --fs-lg: 1rem;      /* 16 */
+  --fs-xl: 1.25rem;   /* 20 */
+  --fs-2xl: 1.5rem;   /* 24 */
+  --lh: 1.45;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out-quart benzeri */
+
+  /* Katman sırası */
+  --z-sticky: 10;
+  --z-drawer: 30;
+  --z-backdrop: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+  --z-drag: 70;
+}
+
+/* ---- Açık tema (varsayılan) ---- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f5f5f8;
+  --surface: #fefefe;
+  --surface-2: #eeeff3;
+  --column: #eaebf0;
+  --card: #fefefe;
+  --card-hover: #f9fafe;
+
+  --text: #15151c;
+  --text-muted: #51525b;
+  --text-faint: #61636b;
+
+  --border: #d9dae0;
+  --border-strong: #90919b;
+
+  --accent: #4b4fcc;
+  --on-accent: #fcfcfc;
+  --accent-soft: #e2e7fe;
+  --accent-hover: #3f43b8;
+  --focus: #585edd;
+
+  --danger: #b7191c;
+  --danger-bg: #ffe4e1;
+  --warn: #794d01;
+  --warn-bg: #fee9be;
+  --ok: #006a3a;
+  --ok-bg: #d2f6dd;
+
+  /* Hizmet sınıfları (kart işareti) */
+  --cls-expedite: #db2c2b;
+  --cls-fixed: #bb7e05;
+  --cls-intangible: #85868c;
+  --blocked-hatch: rgb(183 25 28 / 0.07);
+
+  /* Pano renkleri */
+  --board-slate: #707b8d;
+  --board-red: #cb4644;
+  --board-amber: #a46e01;
+  --board-green: #2a904b;
+  --board-teal: #068c8c;
+  --board-blue: #1f7dcf;
+  --board-violet: #8a5fc9;
+  --board-pink: #bc4b87;
+
+  /* Grafik: mavi, turuncu, kırmızı, yeşil, magenta, camgöbeği, kurşun, zeytin sarısı */
+  --chart-1: #1f6cb0;
+  --chart-2: #ce6a00;
+  --chart-3: #c72c4c;
+  --chart-4: #01976d;
+  --chart-5: #862c81;
+  --chart-6: #2695ac;
+  --chart-7: #3f475e;
+  --chart-8: #a38b23;
+
+  --scrim: rgb(21 21 28 / 0.4);
+  --shadow-1: 0 1px 2px rgb(21 21 40 / 0.07), 0 0 0 1px rgb(21 21 40 / 0.03);
+  --shadow-2: 0 8px 28px rgb(21 21 40 / 0.16), 0 2px 6px rgb(21 21 40 / 0.08);
+}
+
+/* ---- Koyu tema: loş ama okunur (--bg L* ≈ 10), yüzeyler yükseldikçe açılır ---- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #1a1b21;
+  --surface: #2b2c34;
+  --surface-2: #212229;
+  --column: #25262d;
+  --card: #32333b;
+  --card-hover: #3b3c46;
+
+  --text: #eaebf1;
+  --text-muted: #b2b3bc;
+  --text-faint: #a6a7af;
+
+  --border: #36373f;
+  --border-strong: #7e7f8a;
+
+  --accent: #909fff;
+  --on-accent: #131423;
+  --accent-soft: #333961;
+  --accent-hover: #a4b1ff;
+  --focus: #a4b1ff;
+
+  --danger: #fe8b83;
+  --danger-bg: #5a2522;
+  --warn: #e9b452;
+  --warn-bg: #48340e;
+  --ok: #63d18f;
+  --ok-bg: #183e27;
+
+  --cls-expedite: #f75e54;
+  --cls-fixed: #edb345;
+  --cls-intangible: #7f8086;
+  --blocked-hatch: rgb(254 139 131 / 0.09);
+
+  --board-slate: #9aa5b8;
+  --board-red: #fd736d;
+  --board-amber: #d79628;
+  --board-green: #5bbd74;
+  --board-teal: #49b8b8;
+  --board-blue: #52a9fe;
+  --board-violet: #b58bf9;
+  --board-pink: #ed76b3;
+
+  --chart-1: #549de5;
+  --chart-2: #fc9e47;
+  --chart-3: #f26074;
+  --chart-4: #40cd9b;
+  --chart-5: #bd5ab6;
+  --chart-6: #81daef;
+  --chart-7: #7f8699;
+  --chart-8: #efd956;
+
+  --scrim: rgb(8 8 12 / 0.55);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-2: 0 10px 32px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.3);
+}

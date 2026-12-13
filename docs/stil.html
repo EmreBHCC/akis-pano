@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>Akış · stil kılavuzu</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css">
+<style>
+  /* Yalnız bu kılavuzun yerleşimi; bileşen stili ../css/ altında */
+  body { background: var(--bg); }
+  .pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 760px), 1fr)); }
+  .theme { background: var(--bg); color: var(--text); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; --column-width: 232px; }
+  .theme-title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .block { display: flex; flex-direction: column; gap: var(--space-3); }
+  .block > h3 { font-size: var(--fs-sm); color: var(--text-muted); font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .grid2 > * { min-width: 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+  .stack { display: flex; flex-direction: column; gap: var(--space-2); }
+  .board { display: flex; gap: var(--space-3); overflow-x: auto; padding-bottom: var(--space-2); align-items: flex-start; }
+  .frame { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg); }
+  .frame--tall { height: 320px; display: flex; }
+  .frame--tall .sidebar { flex: none; width: 200px; }
+  .frame--tall .stage { flex: 1; padding: var(--space-3); background: var(--bg); min-width: 0; }
+  .swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: var(--space-2); }
+  .sw { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-xs); color: var(--text-muted); }
+  .sw i { display: block; height: 36px; border-radius: var(--radius-sm); }
+  .bars { display: flex; height: 28px; gap: 2px; padding: 2px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .bars span { flex: 1; border-radius: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--fs-sm); color: var(--text-muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .surface-demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+  .surface-demo > div { padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--border); font-size: var(--fs-sm); display: flex; flex-direction: column; gap: 2px; }
+  .sp-bg { background: var(--bg); } .sp-col { background: var(--column); } .sp-card { background: var(--card); }
+</style>
+</head>
+<body>
+
+<!-- Simge takımı: satır içi, dış kaynak yok -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 16 16"><path d="M8 2.5l6 10.5H2z"/><path d="M8 6.8v3M8 11.4v.1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 7.4V11M8 5v.1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2L13.5 13.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13 9.6A5.4 5.4 0 016.4 3a5.4 5.4 0 106.6 6.6z"/></symbol>
+  <symbol id="i-board" viewBox="0 0 16 16"><rect x="2.5" y="3" width="3.2" height="10" rx="1"/><rect x="6.4" y="3" width="3.2" height="6.5" rx="1"/><rect x="10.3" y="3" width="3.2" height="8" rx="1"/></symbol>
+  <symbol id="i-home" viewBox="0 0 16 16"><path d="M2.5 7.5L8 3l5.5 4.5V13h-3.8V9.5H6.3V13H2.5z"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="3" rx="1"/><path d="M3.5 6v6.5h9V6M6.5 9h3"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 28 28"><path d="M4 15l3-8h14l3 8v6H4z"/><path d="M4 15h6l1.5 2.5h5L18 15h6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><path d="M6.8 9.2a2.6 2.6 0 003.7 0l2-2a2.6 2.6 0 00-3.7-3.7l-.8.8M9.2 6.8a2.6 2.6 0 00-3.7 0l-2 2a2.6 2.6 0 003.7 3.7l.8-.8"/></symbol>
+</svg>
+
+<main class="pages">
+  <section class="theme" data-theme="light" aria-label="Açık tema"></section>
+  <section class="theme" data-theme="dark" aria-label="Koyu tema"></section>
+</main>
+
+<template id="demo">
+  <div class="theme-title">
+    <h1 data-slot="title"></h1>
+    <span class="muted num">Segoe UI Variable · sayılar tabular</span>
+  </div>
+
+  <div class="block">
+    <h3>Yazı ve soluk metin (üç düzey, üç zemin)</h3>
+    <div class="surface-demo">
+      <div class="sp-bg"><strong>Sayfa zemini</strong><span class="muted">Soluk metin 12 kart</span><span class="faint">En soluk metin 3 g</span></div>
+      <div class="sp-col"><strong>Sütun zemini</strong><span class="muted">Soluk metin 12 kart</span><span class="faint">En soluk metin 3 g</span></div>
+      <div class="sp-card"><strong>Kart zemini</strong><span class="muted">Soluk metin 12 kart</span><span class="faint">En soluk metin 3 g</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Düğmeler</h3>
+    <div class="row">
+      <button class="btn btn--primary"><svg class="icon"><use href="#i-plus"/></svg>Kart ekle</button>
+      <button class="btn">Vazgeç</button>
+      <button class="btn btn--ghost">Ayrıntılar</button>
+      <button class="btn btn--danger">Panoyu sil</button>
+      <button class="btn btn--sm">Küçük</button>
+      <button class="btn btn--primary" aria-busy="true">Kaydediliyor</button>
+    </div>
+    <div class="row">
+      <button class="btn btn--primary" disabled>Devre dışı</button>
+      <button class="btn" disabled>Devre dışı</button>
+      <button class="btn btn--ghost" disabled>Devre dışı</button>
+      <button class="btn btn--danger" disabled>Devre dışı</button>
+      <button class="icon-btn" aria-label="Ara"><svg class="icon"><use href="#i-search"/></svg></button>
+      <button class="icon-btn" aria-label="Arşiv"><svg class="icon"><use href="#i-archive"/></svg></button>
+      <button class="icon-btn" aria-label="Kilit" aria-pressed="true"><svg class="icon"><use href="#i-lock"/></svg></button>
+      <button class="icon-btn" aria-label="Kapat" disabled><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Giriş, metin alanı, seçim</h3>
+    <div class="grid2">
+      <div class="field"><label class="label">Kart başlığı</label><input class="input" placeholder="Örn. Giriş sayfası tasarımı"><span class="hint">Enter ile ekle, Escape ile vazgeç.</span></div>
+      <div class="field"><label class="label">Sütun türü</label><select class="select"><option>Yapılıyor</option><option>Bekleme</option><option>Bitti</option></select></div>
+      <div class="field field--error"><label class="label">WIP limiti</label><input class="input" value="0" aria-invalid="true"><span class="hint">Limit en az 1 olmalı.</span></div>
+      <div class="field"><label class="label">Devre dışı</label><input class="input" value="Salt okunur değer" disabled></div>
+    </div>
+    <div class="field"><label class="label">Açıklama</label><textarea class="textarea" placeholder="Kısa bir açıklama yaz"></textarea></div>
+  </div>
+
+  <div class="block">
+    <h3>Rozet (yaş: ok · warn · late), WIP, çip, tuş</h3>
+    <div class="row">
+      <span class="badge badge--ok">2 g</span>
+      <span class="badge badge--warn">9 g</span>
+      <span class="badge badge--late">16 g</span>
+      <span class="badge">Etiket</span>
+      <span class="wip">2/4</span>
+      <span class="wip wip--over">5/4</span>
+      <span class="chip">arayüz</span>
+      <button class="chip" aria-pressed="true">yalnız engelli</button>
+      <button class="chip">acil</button>
+      <span><kbd class="kbd">Shift</kbd> <kbd class="kbd">→</kbd></span>
+      <span><kbd class="kbd">Ctrl</kbd> <kbd class="kbd">Z</kbd></span>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Pano: sütun, WIP, hizmet sınıfları, engelli kart, sürükleme</h3>
+    <div class="board">
+      <div class="column">
+        <div class="column-head"><span class="column-head__name">Yapılıyor</span><span class="wip">3/4</span></div>
+        <div class="column-body">
+          <article class="card" tabindex="0">
+            <div class="card__title">Giriş sayfası tasarımı</div>
+            <div class="card__meta"><span class="badge badge--ok">2 g</span><span>Standart</span></div>
+            <div class="card__tags"><span class="chip">arayüz</span><span class="chip">web</span></div>
+          </article>
+          <article class="card card--expedite" tabindex="0">
+            <div class="card__title">Üretimdeki bildirim hatası</div>
+            <div class="card__meta"><span class="badge badge--late">12 g</span><strong>Acil</strong></div>
+          </article>
+          <article class="card card--fixed" tabindex="0">
+            <div class="card__title">Fatura klasörünü düzenle</div>
+            <div class="card__meta"><span class="badge badge--warn">7 g</span><span>Sabit tarih · 18 Ara</span></div>
+          </article>
+        </div>
+      </div>
+      <div class="column">
+        <div class="column-head"><span class="column-head__name">Gözden geçirme</span><span class="wip wip--over">5/4</span></div>
+        <div class="column-policy">Başkası bakmadan bitti sayma.</div>
+        <div class="column-body">
+          <article class="card card--intangible" tabindex="0">
+            <div class="card__title">Eski dosyaları arşivle</div>
+            <div class="card__meta"><span class="badge badge--ok">1 g</span><span>Ertelenebilir</span></div>
+          </article>
+          <article class="card card--blocked" tabindex="0">
+            <div class="card__title">API anahtarı bekleniyor</div>
+            <div class="card__meta"><span class="card__flag"><svg class="icon"><use href="#i-lock"/></svg>Engelli · onay bekliyor</span><span class="badge badge--warn">8 g</span></div>
+          </article>
+          <article class="card" aria-selected="true" tabindex="0">
+            <div class="card__title">Seçili kart</div>
+            <div class="card__meta"><span class="badge badge--ok">3 g</span></div>
+          </article>
+        </div>
+      </div>
+      <div class="column" data-over="true">
+        <div class="column-head"><span class="column-head__name">Birikim</span><span class="column-head__count">6</span></div>
+        <div class="column-body">
+          <div class="drop-line"></div>
+          <article class="card card--placeholder" aria-hidden="true">
+            <div class="card__title">Taşınan kart</div>
+            <div class="card__meta"><span class="badge badge--ok">1 g</span></div>
+          </article>
+          <article class="card" tabindex="0">
+            <div class="card__title">Bildirim izni akışı</div>
+            <div class="card__meta"><span class="badge">Yeni</span></div>
+          </article>
+        </div>
+        <button class="btn btn--ghost btn--sm"><svg class="icon"><use href="#i-plus"/></svg>Kart ekle</button>
+      </div>
+    </div>
+    <p class="muted" style="font-size: var(--fs-sm)">Üçüncü sütun bırakma hedefi (<code>data-over="true"</code>); noktalı kart yer tutucu, çizgi bırakma konumu.</p>
+  </div>
+
+  <div class="block">
+    <h3>Kenar çubuğu, nav öğesi, sekmeler, sağ panel</h3>
+    <div class="frame frame--tall">
+      <nav class="sidebar" aria-label="Örnek">
+        <div class="sidebar__title">Genel</div>
+        <a class="nav-item" href="#" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span class="nav-item__label">Genel bakış</span></a>
+        <div class="sidebar__title">Panolar</div>
+        <a class="nav-item" href="#"><span class="nav-item__dot" style="--dot: var(--board-blue)"></span><span class="nav-item__label">Bitirme projesi</span><span class="nav-item__count">7</span></a>
+        <a class="nav-item" href="#"><span class="nav-item__dot" style="--dot: var(--board-green)"></span><span class="nav-item__label">Kişisel</span><span class="nav-item__count">4</span></a>
+        <a class="nav-item" href="#"><span class="nav-item__dot" style="--dot: var(--board-amber)"></span><span class="nav-item__label">Yazılım</span><span class="nav-item__count">12</span></a>
+        <a class="nav-item" href="#"><svg class="icon"><use href="#i-archive"/></svg><span class="nav-item__label">Arşiv</span></a>
+      </nav>
+      <div class="stage">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true">Pano</button>
+          <button class="tab" role="tab" aria-selected="false">Ölçümler</button>
+          <button class="tab" role="tab" aria-selected="false">Arşiv</button>
+        </div>
+        <div class="drawer drawer--inline" style="height: calc(100% - 42px); margin-top: var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-md);">
+          <div class="drawer__head"><h2>Kart ayrıntısı</h2><button class="icon-btn" aria-label="Kapat"><svg class="icon"><use href="#i-x"/></svg></button></div>
+          <div class="drawer__body">
+            <div class="field"><label class="label">Başlık</label><input class="input" value="Giriş sayfası tasarımı"></div>
+            <div class="row"><span class="badge badge--ok">Bu sütunda 2 g</span><span class="chip">arayüz</span></div>
+          </div>
+          <div class="drawer__foot"><button class="btn btn--primary">Kaydet</button><button class="btn btn--ghost">Arşivle</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Bildirim ve pencere</h3>
+    <div class="grid2">
+      <div class="stack">
+        <div class="toast toast--ok" style="animation:none"><svg class="icon toast__icon"><use href="#i-check"/></svg><span class="toast__text">Kart Yapılıyor'a taşındı.</span><button class="btn btn--ghost btn--sm">Geri al</button></div>
+        <div class="toast toast--warn" style="animation:none"><svg class="icon toast__icon"><use href="#i-alert"/></svg><span class="toast__text">Yapılıyor sütunu limitin üstünde (5/4).</span></div>
+        <div class="toast toast--error" style="animation:none"><svg class="icon toast__icon"><use href="#i-alert"/></svg><span class="toast__text">Kayıt yapılamadı. Depolama dolu.</span></div>
+      </div>
+      <div class="dialog" role="dialog" aria-label="Örnek pencere">
+        <div class="dialog__head"><h2>WIP sınırı aşılıyor</h2><button class="icon-btn" aria-label="Kapat"><svg class="icon"><use href="#i-x"/></svg></button></div>
+        <div class="dialog__body"><p>Bu pano katı WIP kullanıyor. Kartı yine de taşırsan sütun 5/4 olur.</p></div>
+        <div class="dialog__foot"><button class="btn">Vazgeç</button><button class="btn btn--danger">Yine de taşı</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Boş durum</h3>
+    <div class="empty">
+      <svg class="icon empty__icon" style="width:28px;height:28px"><use href="#i-inbox"/></svg>
+      <div class="empty__title">Henüz kart yok</div>
+      <p class="empty__text">Birikim sütunundaki giriş alanına bir başlık yaz ve Enter'a bas. <kbd class="kbd">n</kbd> ile alana atlarsın.</p>
+      <button class="btn btn--primary"><svg class="icon"><use href="#i-plus"/></svg>İlk kartı ekle</button>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Grafik renkleri (--chart-1…8) ve pano renkleri</h3>
+    <div class="swatches" data-slot="chart"></div>
+    <div class="bars" data-slot="bars" aria-hidden="true"></div>
+    <div class="legend" data-slot="legend"></div>
+    <div class="swatches" data-slot="board"></div>
+  </div>
+</template>
+
+<script>
+  var chartNames = ['Mavi', 'Turuncu', 'Kırmızı', 'Yeşil', 'Magenta', 'Camgöbeği', 'Kurşun', 'Zeytin'];
+  var boardNames = ['slate', 'red', 'amber', 'green', 'teal', 'blue', 'violet', 'pink'];
+  var tpl = document.getElementById('demo');
+  document.querySelectorAll('section.theme').forEach(function (sec) {
+    sec.appendChild(tpl.content.cloneNode(true));
+    sec.querySelector('[data-slot="title"]').textContent = sec.dataset.theme === 'light' ? 'Açık tema' : 'Koyu tema';
+    var chart = sec.querySelector('[data-slot="chart"]'), bars = sec.querySelector('[data-slot="bars"]'), legend = sec.querySelector('[data-slot="legend"]'), board = sec.querySelector('[data-slot="board"]');
+    chartNames.forEach(function (n, i) {
+      var k = i + 1;
+      chart.insertAdjacentHTML('beforeend', '<div class="sw"><i style="background:var(--chart-' + k + ')"></i>' + k + ' · ' + n + '</div>');
+      bars.insertAdjacentHTML('beforeend', '<span style="background:var(--chart-' + k + ')"></span>');
+      legend.insertAdjacentHTML('beforeend', '<span><i style="background:var(--chart-' + k + ')"></i>' + n + '</span>');
+    });
+    boardNames.forEach(function (n) {
+      board.insertAdjacentHTML('beforeend', '<div class="sw"><i style="background:var(--board-' + n + ')"></i>' + n + '</div>');
+    });
+  });
+</script>
+</body>
+</html>
