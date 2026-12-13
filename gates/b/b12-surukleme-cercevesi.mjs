@@ -7,7 +7,7 @@ const BOXES = (colId) => `(()=>{
   const o={ scroll: r(document.querySelector('[data-role="board-scroll"]')) };
   document.querySelectorAll('[data-role="column-head"]').forEach(h=>{ o['head:'+h.getAttribute('data-column-id')]=r(h); });
   document.querySelectorAll('[data-dropzone]').forEach(z=>{ o['zone:'+z.getAttribute('data-column-id')+':'+z.getAttribute('data-lane')]=r(z); });
-  const src=document.querySelector('[data-dropzone][data-column-id="${colId}"][data-lane="standard"]'); const col=src&&src.closest('[data-column-id]:not([data-dropzone])'); if(col) o['col:'+colId]=r(col);
+  const src=document.querySelector('[data-dropzone][data-column-id="${colId}"][data-lane="standard"]'); const col=src&&src.closest('[data-column-id]:not([data-dropzone])'); if(col) o['col:${colId}']=r(col);
   return o; })()`;
 
 export async function run() {

@@ -1,5 +1,5 @@
 // B3: yenilemeden sonra localStorage derin eşit ve kart aynı sütunda.
-import { withBrowser, openApp, state, raw, mustDispatch, check } from '../lib/app.mjs';
+import { withBrowser, openApp, gotoHash, state, raw, mustDispatch, check } from '../lib/app.mjs';
 import { deepDiff, show } from '../lib/assert.mjs';
 import { sleep } from '../lib/chrome.mjs';
 
@@ -22,7 +22,9 @@ export async function run() {
     await sleep(500);
     const before = await raw(p);
     check(before, "localStorage['akis-pano:v1'] boş");
+    await gotoHash(p, '#/pano/' + pick.card.boardId, '[data-view="board"]');
     await p.reload();
+    await p.waitSel('[data-view="board"]', { timeout: 8000 });
     await p.waitSel('[data-role="sidebar"]', { timeout: 8000 });
     await sleep(400);
     const after = await raw(p);

@@ -47,7 +47,14 @@ Ana oturum (Sky) kod yazmadı: sözleşme, plan, dağıtım, kapı çıktısı. 
 
 ## Kapı değişiklikleri
 
-Dondurmadan (`kapilar-donduruldu`) sonra değişen kapı dosyası yok.
+Dondurmadan (`kapilar-donduruldu`) sonra iki kapı düzeltildi. İkisi de ölçüm hatasıydı, eşik değişmedi.
+Düzeltmeyi kodu yazan ajan değil Sky yaptı (ölçen ≠ üreten).
+
+- `gates/b/b12-surukleme-cercevesi.mjs`: tarayıcıda koşan şablon metinde `o['col:'+colId]` yazıyordu;
+  `colId` sayfada tanımsız olduğu için kapı `ReferenceError` ile düşüyordu, hiç ölçmüyordu. `${colId}` enterpolasyonu yapıldı.
+- `gates/b/b03-kalicilik.mjs`: yenilemeden sonra uygulama genel bakışta açılıyordu, kart orada çizilmediği için
+  "DOM'da yok" diye düşüyordu. Sözleşmenin niyeti (B3: kart yenilemeden sonra aynı sütunda) pano ekranında ölçmek:
+  yenilemeden önce kartın panosuna gidiliyor, yenileme hash'i koruyor, `[data-view="board"]` bekleniyor.
 
 ## Denetim
 
