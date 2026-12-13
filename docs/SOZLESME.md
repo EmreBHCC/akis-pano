@@ -315,6 +315,7 @@ etiketli kartlar. Tüm zaman damgaları `now`'dan önce. `settings.personalWipLi
   metni `"N/L"` (limit yoksa `"N"`), `data-count`, `data-limit`, `data-over="true|false"`;
   politika `[data-role="policy"]`; kart ekleme `[data-action="add-card"][data-column-id]`,
   giriş `[data-role="new-card-input"][data-column-id]` (Enter ekler, açık kalır; Escape kapatır).
+- Sütunları taşıyan yatay kaydırma alanı `[data-role="board-scroll"]` (dar ekranda yalnız bu kayar).
 - Bırakma alanı `[data-dropzone][data-column-id][data-lane="expedite"|"standard"]`.
 - Taahhüt çizgisi `[data-role="commitment"]` son `backlog` sütunu ile ilk diğer sütun arasında.
 - Acil kulvarı `[data-lane="expedite"]` yalnız panoda arşivlenmemiş acil kart varken görünür.
@@ -324,10 +325,14 @@ etiketli kartlar. Tüm zaman damgaları `now`'dan önce. `settings.personalWipLi
 - Detay paneli `[data-role="drawer"][data-open="true|false"]`; içinde `[data-role="drawer-title"]` (düzenlenebilir),
   `[data-role="checklist-input"]`, `[data-role="cls-select"]`, `[data-role="history"] > li` (her `history` girişi bir `li`),
   `[data-action="block"]`, `[data-action="archive"]`, `[data-action="delete"]`, `[data-action="close"]`.
+  Panel alanları `change` olayında kaydeder (metin girişi: Enter ya da odak kaybı); `checklist-input` Enter ile
+  yeni alt görev ekler ve boşalır; `cls-select` bir `<select>`'tir (`expedite|fixed|standard|intangible`).
 - Bildirimler `[data-role="toasts"]`, her biri `[data-role="toast"][data-code]`, geri alınabilir olanda `[data-action="undo"]`.
 - Pencereler `[data-role="dialog"][data-kind]`: `wip-strict` (`[data-action="force"]` "Yine de taşı",
   `[data-action="cancel"]`), `recovery` (`[data-action="import-backup"]`, `[data-action="start-fresh"]`),
-  `block-reason`, `confirm-delete`, `shortcuts`, `board-settings`.
+  `block-reason`, `confirm-delete`, `shortcuts`, `board-settings`, `import-mode` (içe aktarma dosyası seçilince açılır:
+  `[data-action="replace"]`, `[data-action="merge"]`, `[data-action="cancel"]`).
+- Başka sekmede yazım olunca bu sekme durumu kendiliğinden `store.replaceState` ile yeniler ve bildirimi gösterir.
 - Başka sekme bildirimi `[data-role="external-change"]`.
 - Genel bakış `[data-view="overview"]`: `[data-metric="personal-wip"][data-value][data-limit]`;
   pano satırı `[data-role="board-row"][data-board-id]` içinde `[data-metric="board-wip"]`,
