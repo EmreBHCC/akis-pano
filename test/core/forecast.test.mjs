@@ -23,7 +23,7 @@ test('whenDone: sabit ornek [1]*30, n=10 -> 10/10/10', () => {
 test('whenDone: toplam < 3 -> null', () => {
   assert.equal(forecast.whenDone([], 5), null);
   assert.equal(forecast.whenDone([1, 1], 5), null);
-  assert.equal(forecast.whenDone([0, 0, 0, 2], 5) === null, false);
+  assert.equal(forecast.whenDone([0, 0, 0, 3], 5) === null, false);
 });
 
 test('whenDone: ayni tohum ayni sonuc, farkli tohum farkli olabilir', () => {
