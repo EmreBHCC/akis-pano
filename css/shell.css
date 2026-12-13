@@ -1,0 +1,117 @@
+/* Akış · uygulama kabuğu: yerleşim, kenar çubuğu, dar ekran menüsü, kabuğun pencere içerikleri.
+ * Bileşenler (düğme, rozet, bildirim, pencere...) components.css'te; burada yalnız kabuğa özgü kurallar.
+ * Hareket yok: menü ve pencereler anlık açılır (azaltılmış hareket tercihiyle de uyumlu).
+ */
+
+html, body { height: 100%; }
+body { overflow: hidden; }
+
+/* ---------- Yerleşim ---------- */
+.app {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg);
+}
+.app__body { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.app__main { flex: 1; min-width: 0; min-height: 0; overflow: auto; position: relative; background: var(--bg); }
+.app__main:focus { outline: none; }
+.app__loading { padding: var(--space-5); color: var(--text-muted); }
+.app__scrim { position: fixed; inset: 0; z-index: var(--z-backdrop); background: var(--scrim); }
+
+.topbar {
+  display: none; align-items: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 var(--space-3);
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+.topbar__title { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.view-placeholder { display: grid; place-items: center; min-height: 60%; padding: var(--space-5); }
+
+/* ---------- Kenar çubuğu ---------- */
+.app > .sidebar {
+  width: auto; height: 100%; overflow-y: auto; gap: 0;
+  padding: var(--space-3) var(--space-2);
+}
+.sidebar__brand { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-1) var(--space-3); }
+.sidebar__logo {
+  display: grid; place-items: center; width: 26px; height: 26px; flex: none;
+  background: var(--accent); color: var(--on-accent); border-radius: var(--radius-md);
+}
+.sidebar__name { font-size: var(--fs-lg); font-weight: 700; letter-spacing: 0.01em; }
+.sidebar__spacer { flex: 1; }
+.sidebar__brand .icon-btn { width: 28px; height: 28px; }
+.sidebar__close { display: none; }
+.sidebar__nav { display: flex; flex-direction: column; gap: 2px; min-height: 0; }
+.sidebar__boards { display: flex; flex-direction: column; gap: 2px; }
+.sidebar__subtitle { padding: var(--space-2) var(--space-2) 2px; font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); }
+.sidebar__empty { padding: var(--space-1) var(--space-2); font-size: var(--fs-sm); color: var(--text-muted); }
+.sidebar__footer { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: var(--space-4); }
+.sidebar__note { padding: var(--space-3) var(--space-2) var(--space-1); font-size: var(--fs-xs); line-height: 1.4; color: var(--text-muted); }
+.nav-item { cursor: pointer; }
+.nav-item__icon { display: inline-flex; }
+.nav-item .kbd { margin-left: auto; }
+.nav-item__count { min-width: 1.2em; text-align: right; }
+.nav-item[data-archived="true"] .nav-item__label { color: var(--text-muted); }
+.nav-item[data-action="file-link"][data-status="granted"] { color: var(--text); }
+.nav-item[data-action="file-link"][data-status="error"] { color: var(--danger); }
+
+/* ---------- Bildirim ---------- */
+.toast__close { width: 24px; height: 24px; flex: none; margin-left: calc(var(--space-1) * -1); }
+.toast .btn { flex: none; }
+
+/* ---------- Yeni pano penceresi ---------- */
+.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.choice {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: var(--space-2) var(--space-3); text-align: left;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+}
+.choice:hover { background: var(--surface-2); }
+.choice[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.choice__title { font-size: var(--fs-md); font-weight: 600; }
+.choice__text { font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.35; }
+.swatches { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.swatch {
+  width: 28px; height: 28px; padding: 0; position: relative;
+  background: var(--swatch); border: 2px solid var(--surface); border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+.swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--text); }
+.swatch[aria-checked="true"]::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 4px; margin: -4px 0 0 -4px;
+  border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg);
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.6));
+}
+
+/* ---------- Kurtarma, içe aktarma, kısayollar ---------- */
+.recovery__errors { margin: 0; padding-left: var(--space-4); list-style: disc; font-size: var(--fs-sm); color: var(--text-muted); }
+.recovery__msg:empty { display: none; }
+.recovery__msg { color: var(--danger); font-size: var(--fs-sm); }
+.dialog[data-kind="recovery"] .dialog__foot { flex-wrap: wrap; }
+.import-mode { display: flex; flex-direction: column; gap: var(--space-2); }
+.shortcuts { display: flex; flex-direction: column; gap: var(--space-4); }
+.shortcuts__group h3 { margin-bottom: var(--space-2); font-size: var(--fs-sm); color: var(--text-muted); }
+.shortcuts__list { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.shortcuts__row { display: grid; grid-template-columns: minmax(130px, auto) 1fr; gap: var(--space-3); align-items: center; font-size: var(--fs-md); }
+.shortcuts__row dt { white-space: nowrap; }
+.shortcuts__row dd { margin: 0; color: var(--text-muted); }
+
+/* ---------- Dar ekran ---------- */
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .topbar { display: flex; }
+  .app > .sidebar { display: none; }
+  .app > .sidebar[data-open="true"] {
+    display: flex; position: fixed; top: 0; bottom: 0; left: 0; z-index: calc(var(--z-backdrop) + 1);
+    width: min(300px, 86vw); box-shadow: var(--shadow-2);
+  }
+  .sidebar__close { display: inline-flex; }
+  .toast-stack { left: var(--space-3); right: var(--space-3); bottom: var(--space-3); align-items: stretch; }
+  .toast { min-width: 0; max-width: none; }
+  .choices { grid-template-columns: minmax(0, 1fr); }
+  .dialog-backdrop { padding: var(--space-3); }
+  .shortcuts__row { grid-template-columns: 1fr; gap: 2px; }
+}
