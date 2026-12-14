@@ -82,6 +82,8 @@
 
     function boardLink(b, ws, route) {
       var wip = root.Akis.metrics.boardWip(ws, b.id);
+      var pr = root.Akis.metrics.boardProgress(ws, b.id);
+      var prTitle = pr.pct === null ? 'Henüz kart yok' : 'İlerleme: ' + pr.done + '/' + pr.total + ' kart bitti';
       var current = route && route.boardId === b.id;
       return h('a.nav-item', {
         href: '#/pano/' + b.id, 'data-nav': 'board', 'data-board-id': b.id, 'data-archived': b.archived ? 'true' : null,
@@ -90,6 +92,8 @@
       },
         h('span.nav-item__dot', { style: { '--dot': 'var(--board-' + b.color + ', var(--board-slate))' } }),
         h('span.nav-item__label', null, b.name),
+        h('span.nav-item__pct', { 'data-metric': 'board-progress', 'data-value': pr.pct === null ? '' : String(pr.pct), title: prTitle, 'aria-label': prTitle },
+          pr.pct === null ? '' : '%' + pr.pct),
         h('span.nav-item__count', { title: wip + ' iş yapılıyor', 'aria-label': wip + ' iş yapılıyor' }, wip));
     }
 
@@ -98,7 +102,7 @@
       var boards = ws.boards;
 
       // Pano listesi: imza değişince yeniden kur (odak kaybını azaltır)
-      var sig = JSON.stringify(boards.map(function (b) { return [b.id, b.name, b.color, b.archived, root.Akis.metrics.boardWip(ws, b.id)]; }));
+      var sig = JSON.stringify(boards.map(function (b) { return [b.id, b.name, b.color, b.archived, root.Akis.metrics.boardWip(ws, b.id), root.Akis.metrics.boardProgress(ws, b.id)]; }));
       if (sig !== lastSig) {
         lastSig = sig;
         ui.clear(boardList);

@@ -75,6 +75,15 @@ export function boardWip(ws, boardId) {
   return b ? cardsOf(ws, b).filter((c) => isWip(c, b)).length : 0;
 }
 export function personalWip(ws) { return liveBoards(ws).reduce((n, b) => n + boardWip(ws, b.id), 0); }
+// İlerleme: sayılan = arşivlenmemiş kartlar + şu an Bitti'de olan arşivli kartlar (vazgeçilip arşivlenen sayılmaz).
+export function boardProgress(ws, boardId) {
+  const b = boardOf(ws, boardId);
+  if (!b) return { done: 0, total: 0, pct: null };
+  const isDone = (c) => columnType(b, c.columnId) === 'done';
+  const counted = cardsOf(ws, b).filter((c) => !c.archivedAt || isDone(c));
+  const done = counted.filter(isDone).length;
+  return { done, total: counted.length, pct: counted.length ? Math.round((done * 100) / counted.length) : null };
+}
 export function percentile(values, p) {
   if (!values.length) return null;
   const s = [...values].sort((a, b) => a - b);

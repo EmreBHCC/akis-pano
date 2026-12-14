@@ -53,6 +53,8 @@ body { overflow: hidden; }
 .nav-item__icon { display: inline-flex; }
 .nav-item .kbd { margin-left: auto; }
 .nav-item__count { min-width: 1.2em; text-align: right; }
+/* İlerleme yüzdesi: WIP sayacından önce, soluk; boş panoda boş kalır */
+.nav-item__pct { flex: none; font-size: var(--fs-xs); color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: right; }
 .nav-item[data-archived="true"] .nav-item__label { color: var(--text-muted); }
 .nav-item[data-action="file-link"][data-status="granted"] { color: var(--text); }
 .nav-item[data-action="file-link"][data-status="error"] { color: var(--danger); }
@@ -75,7 +77,7 @@ body { overflow: hidden; }
 .choice__text { font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.35; }
 .swatches { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .swatch {
-  width: 28px; height: 28px; padding: 0; position: relative;
+  width: 28px; height: 28px; padding: 0; position: relative; cursor: pointer;
   background: var(--swatch); border: 2px solid var(--surface); border-radius: 50%;
   box-shadow: 0 0 0 1px var(--border-strong);
 }

@@ -68,7 +68,7 @@
     var swatches = h('div.swatches', { role: 'radiogroup', 'aria-label': 'Pano rengi' }, PALETTE.map(function (c) {
       var b = h('button.swatch', {
         type: 'button', role: 'radio', 'aria-checked': c === color ? 'true' : 'false', 'aria-label': COLOR_LABELS[c], title: COLOR_LABELS[c],
-        'data-color': c, style: { background: 'var(--board-' + c + ')' }
+        'data-color': c, style: { '--swatch': 'var(--board-' + c + ')' }
       });
       b.addEventListener('click', function () {
         color = c;

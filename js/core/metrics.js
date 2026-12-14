@@ -98,6 +98,23 @@
     return n;
   }
 
+  // Ilerleme: sayilan = arsivlenmemis kartlar + su an Bitti'de olan arsivli kartlar (vazgecilip arsivlenen sayilmaz).
+  // pct = round(done / total * 100); pano bossa null.
+  function boardProgress(ws, boardId) {
+    var b = boardById(ws, boardId);
+    var done = 0, total = 0;
+    if (!b) return { done: 0, total: 0, pct: null };
+    for (var i = 0; i < ws.cards.length; i++) {
+      var c = ws.cards[i];
+      if (c.boardId !== boardId) continue;
+      var isDone = columnType(b, c.columnId) === 'done';
+      if (c.archivedAt != null && !isDone) continue;
+      total++;
+      if (isDone) done++;
+    }
+    return { done: done, total: total, pct: total ? Math.round(done * 100 / total) : null };
+  }
+
   function personalWip(ws) {
     var n = 0;
     for (var i = 0; i < ws.boards.length; i++) {
@@ -330,7 +347,7 @@
 
   return {
     columnType: columnType, startedAt: startedAt, doneAt: doneAt, cycleDays: cycleDays,
-    isWip: isWip, ageDays: ageDays, columnDays: columnDays, boardWip: boardWip, personalWip: personalWip,
+    isWip: isWip, ageDays: ageDays, columnDays: columnDays, boardWip: boardWip, boardProgress: boardProgress, personalWip: personalWip,
     percentile: percentile, cycleStats: cycleStats, throughputByWeek: throughputByWeek,
     dailyThroughput: dailyThroughput, cfd: cfd, flowEfficiency: flowEfficiency,
     ageLevel: ageLevel, dueRisk: dueRisk, attention: attention, weekSummary: weekSummary,

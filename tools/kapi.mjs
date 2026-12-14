@@ -20,6 +20,7 @@ const A = {
 const B = {
   B1: 'b01-acilis', B2: 'b02-kullanici-cumlesi', B3: 'b03-kalicilik', B4: 'b04-wip-limit', B5: 'b05-klavye', B6: 'b06-tema-kontrast', B7: 'b07-dar-ekran',
   B8: 'b08-bozuk-veri', B9: 'b09-yedek', B10: 'b10-iki-sekme', B11: 'b11-performans', B12: 'b12-surukleme-cercevesi', B13: 'b13-detay-paneli',
+  B14: 'b14-renk-secici', B15: 'b15-pano-ilerlemesi',
 };
 const C = { C1: 'c01-genel-bakis-sozu', C2: 'c02-olcum-sozu', C3: 'c03-kart-rozet-sozu', C4: 'c04-kanarya' };
 const ORDER = ['K0', ...Object.keys(A), ...Object.keys(B), ...Object.keys(C)];

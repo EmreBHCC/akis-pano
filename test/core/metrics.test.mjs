@@ -139,6 +139,26 @@ test('boardWip ve personalWip: arsivli/birikim/bitti/arsivli pano disi', () => {
   assert.equal(metrics.boardWip(ws, 'yok'), 0);
 });
 
+test('boardProgress: Bitti / sayilan; arsivli bitmis sayilir, vazgecilen sayilmaz', () => {
+  const b1 = mb({ id: 'b1' });
+  const cards = [
+    mkCard('1', [['bk', T(1)]]),
+    mkCard('2', [['bk', T(1)], ['ac', T(2)]]),
+    mkCard('3', [['bk', T(1)], ['dn', T(3)]]),
+    mkCard('4', [['bk', T(1)], ['dn', T(3)]], { archivedAt: T(9) }),
+    mkCard('5', [['bk', T(1)], ['ac', T(3)]], { archivedAt: T(9) }),
+    mkCard('6', [['bk', T(1)], ['dn', T(2)]], { boardId: 'b2' })
+  ];
+  const ws = mkWs([b1, mb({ id: 'b2' }), mb({ id: 'b3' })], cards);
+  assert.deepEqual(metrics.boardProgress(ws, 'b1'), { done: 2, total: 4, pct: 50 });
+  assert.deepEqual(metrics.boardProgress(ws, 'b2'), { done: 1, total: 1, pct: 100 });
+  assert.deepEqual(metrics.boardProgress(ws, 'b3'), { done: 0, total: 0, pct: null });
+  assert.deepEqual(metrics.boardProgress(ws, 'yok'), { done: 0, total: 0, pct: null });
+  // yuvarlama: 1/3 -> 33, 2/3 -> 67
+  const ws3 = mkWs([b1], [mkCard('a', [['bk', T(1)], ['dn', T(2)]]), mkCard('b', [['bk', T(1)]]), mkCard('c', [['bk', T(1)]])]);
+  assert.equal(metrics.boardProgress(ws3, 'b1').pct, 33);
+});
+
 // ---------- percentile ----------
 test('percentile: en yakin sira', () => {
   assert.equal(metrics.percentile([], 50), null);

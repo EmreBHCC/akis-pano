@@ -69,7 +69,7 @@
 /* ---------- Pano satırları ---------- */
 .brows { display: flex; flex-direction: column; }
 .brow {
-  display: grid; grid-template-columns: minmax(140px, 2fr) repeat(4, minmax(64px, 1fr)) 104px; gap: var(--space-3); align-items: center;
+  display: grid; grid-template-columns: minmax(140px, 2fr) repeat(5, minmax(64px, 1fr)) 104px; gap: var(--space-3); align-items: center;
   padding: var(--space-2) var(--space-1); border-top: 1px solid var(--border);
 }
 .brow--head { border-top: 0; padding-top: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); }
@@ -78,6 +78,10 @@
 .brow__cell { display: flex; flex-direction: column; min-width: 0; }
 .brow__label { display: none; font-size: var(--fs-xs); color: var(--text-muted); }
 .brow__val { font-size: var(--fs-lg); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* İlerleme: yüzde + pano renginde ince çubuk (Bitti / sayılan kart) */
+.brow__prog { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.brow__bar { display: block; height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; max-width: 96px; }
+.brow__bar-fill { display: block; height: 100%; background: var(--fill, var(--board-slate)); }
 
 /* ---------- Haftalık gözden geçirme ---------- */
 .wk { display: flex; flex-direction: column; gap: var(--space-3); }

@@ -117,9 +117,11 @@
   function boardRows(ctx, ws, boards, now) {
     function cell(label, el) { return h('div.brow__cell', null, h('span.brow__label', null, label), el); }
     var head = h('div.brow.brow--head', { 'aria-hidden': 'true' },
-      h('span', null, 'Pano'), h('span', null, 'WIP'), h('span', null, 'Engelli'), h('span', null, 'En yaşlı'), h('span', null, 'Bu hafta biten'), h('span', null, 'Son 8 hafta'));
+      h('span', null, 'Pano'), h('span', null, 'İlerleme'), h('span', null, 'WIP'), h('span', null, 'Engelli'), h('span', null, 'En yaşlı'), h('span', null, 'Bu hafta biten'), h('span', null, 'Son 8 hafta'));
     var rows = boards.map(function (b) {
       var wip = metrics.boardWip(ws, b.id);
+      var pr = metrics.boardProgress(ws, b.id);
+      var prTitle = pr.pct === null ? 'Henüz kart yok' : pr.done + '/' + pr.total + ' kart bitti';
       var blocked = ws.cards.filter(function (c) { return c.boardId === b.id && c.archivedAt == null && c.blocked != null; }).length;
       var ages = [];
       ws.cards.forEach(function (c) {
@@ -135,6 +137,10 @@
       return h('div.brow', { 'data-role': 'board-row', 'data-board-id': b.id },
         h('a.brow__name', { href: '#/pano/' + encodeURIComponent(b.id), title: b.name + ' panosunu aç' },
           h('span.nav-item__dot', { style: { '--dot': 'var(--board-' + b.color + ')' } }), h('span', null, b.name)),
+        cell('İlerleme', h('span.brow__prog', { title: prTitle },
+          h('span.brow__val', { 'data-metric': 'board-progress', 'data-value': pr.pct === null ? '' : String(pr.pct) }, pr.pct === null ? '–' : '%' + pr.pct),
+          h('span.brow__bar', { 'aria-hidden': 'true' },
+            h('span.brow__bar-fill', { style: { width: (pr.pct || 0) + '%', '--fill': 'var(--board-' + b.color + ', var(--board-slate))' } })))),
         cell('WIP', h('span.brow__val', { 'data-metric': 'board-wip', 'data-value': wip }, fmt.num(wip))),
         cell('Engelli', h('span.brow__val', { 'data-metric': 'board-blocked', 'data-value': blocked }, fmt.num(blocked))),
         cell('En yaşlı', h('span.brow__val', { 'data-metric': 'board-oldest', 'data-value': oldest === null ? '' : oldest }, oldest === null ? '–' : fmt.days(oldest))),

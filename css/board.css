@@ -148,12 +148,7 @@ body.is-dragging { touch-action: none; }
 /* ---------- Sütun menüsü ve pano ayarları (pencere içi) ---------- */
 .menu-list { display: flex; flex-direction: column; gap: var(--space-1); }
 .menu-list .btn { justify-content: flex-start; }
-.swatches { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.swatch {
-  width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0;
-  background: var(--board-slate);
-}
-.swatch[aria-checked="true"] { border-color: var(--text); box-shadow: 0 0 0 2px var(--bg) inset; }
+/* Renk düğmeleri (.swatch) yalnız shell.css'te: burada ikinci tanım shell.css'i ezip her düğmeyi griye çeviriyordu (B14). */
 .row { display: flex; align-items: center; gap: var(--space-2); }
 .row > * { min-width: 0; }
 .row--wrap { flex-wrap: wrap; }

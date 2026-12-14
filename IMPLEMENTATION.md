@@ -56,10 +56,24 @@ Düzeltmeyi kodu yazan ajan değil Sky yaptı (ölçen ≠ üreten).
   "DOM'da yok" diye düşüyordu. Sözleşmenin niyeti (B3: kart yenilemeden sonra aynı sütunda) pano ekranında ölçmek:
   yenilemeden önce kartın panosuna gidiliyor, yenileme hash'i koruyor, `[data-view="board"]` bekleniyor.
 
+**12-14 eki (Emre'nin iki bulgusu):** kapılar koddan önce yazıldı ve kırmızı görüldü (B14 7/8 düğme gri, B15 öğe yok,
+C1 3 metrik "YOK"), sonra kod düzeltildi. **Sapma:** kodu da kapıyı da Sky yazdı (ölçen ≠ üreten tam sağlanmadı);
+dengesi referans hesabın `js/core`'dan bağımsız yazılması.
+- `gates/b/b14-renk-secici.mjs` (yeni): renk düğmeleri kendi renginde mi.
+- `gates/b/b15-pano-ilerlemesi.mjs` (yeni): ilerleme yüzdesi panoya girmeden görünür mü.
+- `gates/ref/metrics-ref.mjs`: bağımsız `boardProgress` eklendi.
+- `gates/lib/compare.mjs`: C1 genel bakış karşılaştırmasına `board-progress` eklendi (C1'in "her `data-metric`" sözü gereği).
+- `tools/kapi.mjs`: B14, B15 kaydı.
+
 ## Denetim
 
 Komut `node tools/kapi.mjs`, commit `37a5544`, 2026-12-14 ~01:50: **PASS 37 · FAIL 0 · SKIP 0** (42,1 sn).
 Ayrıntılı tablo `reports/gates.md` (commit'lenmez; aynı komutla yeniden üretilir). Öne çıkanlar:
+
+- **12-14 eki (renk seçici + pano ilerlemesi):** `node tools/kapi.mjs` **PASS 39 · FAIL 0 · SKIP 0** (37,8 sn).
+  B14 2 pencere × 2 tema 8 ayrı renk; B15 kenar çubuğu + genel bakış referansa eşit, taşıma/arşiv sonrası güncel;
+  C1 19 metrik. Kök neden: `css/board.css`'teki ikinci `.swatch` kuralı `shell.css`'teki `background: var(--swatch)`'ı
+  eziyor, yeni pano penceresindeki 8 düğmenin hepsi `--board-slate` çiziliyordu (pano ayarları satır içi stille kurtuluyordu).
 
 - A1-A19 çekirdek değişmezleri; K0 dondurma denetimi (2 kapı düzeltmesi kayıtlı).
 - B2 kullanıcı cümlesi: yeni pano → kart → Yapılıyor → kişisel WIP 9 → 10 → Bitti → bu haftanın verimi 0 → 1.

@@ -19,6 +19,8 @@ export function expectedOverview(R, ws, now) {
     m.set(`overview/${b.id}/board-wip`, R.boardWip(ws, b.id));
     m.set(`overview/${b.id}/board-blocked`, cards.filter((c) => c.blocked).length);
     m.set(`overview/${b.id}/board-oldest`, ages.length ? Math.max(...ages) : '');
+    const pr = R.boardProgress(ws, b.id);
+    m.set(`overview/${b.id}/board-progress`, pr.pct === null ? '' : pr.pct);
     m.set(`overview/${b.id}/board-done-week`, ws.cards.filter((c) => c.boardId === b.id).filter((c) => { const d = R.doneAt(c, b); return d !== null && R.isoWeekKey(d) === wk; }).length);
   }
   const wsum = R.weekSummary(ws, now, R.isoWeekKey(now));
@@ -64,7 +66,7 @@ export async function readOverview(p) {
     const pw=document.querySelector('[data-view="overview"] [data-metric="personal-wip"]');
     o.personal={value:g(pw,'data-value'), limit:g(pw,'data-limit')};
     o.rows={}; document.querySelectorAll('[data-view="overview"] [data-role="board-row"]').forEach(row=>{ const id=row.getAttribute('data-board-id'); const x={};
-      ['board-wip','board-blocked','board-oldest','board-done-week'].forEach(k=>{ x[k]=g(row.querySelector('[data-metric="'+k+'"]'),'data-value'); }); o.rows[id]=x; });
+      ['board-wip','board-blocked','board-oldest','board-done-week','board-progress'].forEach(k=>{ x[k]=g(row.querySelector('[data-metric="'+k+'"]'),'data-value'); }); o.rows[id]=x; });
     o.weekDone=g(document.querySelector('[data-role="week-review"] [data-metric="week-done"]'),'data-value');
     o.weekStarted=g(document.querySelector('[data-role="week-review"] [data-metric="week-started"]'),'data-value');
     o.allMetrics=[...document.querySelectorAll('[data-view="overview"] [data-metric]')].map(e=>e.getAttribute('data-metric'));

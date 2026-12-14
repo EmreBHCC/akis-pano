@@ -135,6 +135,9 @@ Yardımcı: `columnType(board, colId)` → sütunlarda ya da `removedColumns`'ta
 - **ageDays(card, board, now)**: `isWip` ise `dayIndex(now) - dayIndex(startedAt) + 1`, değilse `null`.
 - **columnDays(card, now)**: `dayIndex(now) - dayIndex(son history girişinin at'ı) + 1`.
 - **boardWip(ws, boardId)**: panodaki `isWip` kart sayısı.
+- **boardProgress(ws, boardId)** (12-14 eki): sayılan kartlar = panonun `archivedAt === null` kartları + şu anki sütun
+  türü `done` olan arşivli kartlar (vazgeçilip arşivlenen sayılmaz). `done` = sayılanlardan sütun türü `done` olanlar,
+  `total` = sayılanların sayısı, `pct = total ? Math.round(done * 100 / total) : null`. Döner `{ done, total, pct }`.
 - **personalWip(ws)**: `archived === false` panoların `boardWip` toplamı.
 - **percentile(values, p)**: boşsa `null`. Değilse artan sıralı kopyada
   `idx = Math.ceil(p / 100 * n) - 1`, `[0, n-1]` aralığına kırpılır, `sorted[idx]` döner.
@@ -318,8 +321,10 @@ etiketli kartlar. Tüm zaman damgaları `now`'dan önce. `settings.personalWipLi
   `[data-action="new-board"]`, `[data-action="theme"]`, `[data-action="export"]`, `[data-action="import"]`
   (+ gizli `input[type=file][data-role="import-input"]`), `[data-action="file-link"][data-status]`,
   `[data-action="clear-sample"]` (örnek pano varken), dar ekranda `[data-action="menu"]`.
+  Her pano bağlantısında `[data-metric="board-progress"][data-value]` (`boardProgress.pct`; boş panoda `""`), metni `"%N"`.
 - Yeni pano penceresi `[data-role="dialog"][data-kind="new-board"]`: `[data-role="board-name"]`,
-  `[data-template="kisisel"|"yazilim"|"bos"]`, `[data-action="confirm"]`.
+  `[data-template="kisisel"|"yazilim"|"bos"]`, `[data-action="confirm"]`. Bu pencerede ve `board-settings`'te
+  renk düğmeleri `[data-color]`; her biri kendi `--board-<renk>` rengiyle çizilir (B14).
 - Pano ekranı `[data-view="board"][data-board-id]`; sekmeler `[data-tab="board"|"metrics"|"archive"]`;
   arama `[data-role="search"]`; ayarlar `[data-action="board-settings"]`.
 - Sütun başlığı `[data-role="column-head"][data-column-id][data-type]`; WIP rozeti `[data-role="wip"]`
@@ -349,7 +354,8 @@ etiketli kartlar. Tüm zaman damgaları `now`'dan önce. `settings.personalWipLi
   pano satırı `[data-role="board-row"][data-board-id]` içinde `[data-metric="board-wip"]`,
   `[data-metric="board-blocked"]` (şu an engelli, yani `blocked !== null`, arşivlenmemiş kart sayısı; sütun türünden bağımsız),
   `[data-metric="board-oldest"]` (en yaşlı WIP kartın `ageDays`'i; yoksa `data-value=""`),
-  `[data-metric="board-done-week"]` (`doneAt`'ı `now`'ın ISO haftasında olan kartlar, arşivliler dahil), her biri `data-value`;
+  `[data-metric="board-done-week"]` (`doneAt`'ı `now`'ın ISO haftasında olan kartlar, arşivliler dahil),
+  `[data-metric="board-progress"]` (`boardProgress.pct`; boş panoda `""`), her biri `data-value`;
   pano satırları yalnız arşivlenmemiş panolar içindir; sparkline `[data-chart="spark"]`;
   dikkat listesi `[data-role="attention"] [data-kind]`; haftalık gözden geçirme `[data-role="week-review"]`
   içinde `[data-metric="week-done"]`, `[data-metric="week-started"]` (`data-value`), `textarea[data-role="week-note"]`.
@@ -423,6 +429,8 @@ uygulayıcı bunu raporlar; düzeltmeyi Sky yapar ve `IMPLEMENTATION.md` "Kapı 
 | B11 | 400 kartlı panonun açılışı (rota değişiminden kartlar DOM'da olana dek) < 1000 ms | ölçülen ms | `gates/b/b11-performans.mjs` |
 | B12 | Sürükleme sırasında (basılı + hareket) kaynak sütunun ve kaydırma alanının kutusu 1 px'ten fazla oynamaz | en büyük kayma | `gates/b/b12-surukleme-cercevesi.mjs` |
 | B13 | Detay paneli: başlık düzenleme, alt görev ekleme, sınıfı acil yapma → acil kulvarı belirir; geçmiş listesi `li` sayısı = `history` uzunluğu | gelen durum | `gates/b/b13-detay-paneli.mjs` |
+| B14 | (12-14 eki) Yeni pano ve pano ayarları pencerelerinde, açık ve koyu temada 8 renk düğmesi, 8 ayrı renk; her biri `--board-<renk>`'in hesaplanmış değerine eşit, ≥ 20 px | yanlış renkteki düğme | `gates/b/b14-renk-secici.mjs` |
+| B15 | (12-14 eki) Kenar çubuğu ve genel bakışta her panonun `board-progress` değeri bağımsız referansa eşit, metni `%N`, görünür; Bitti'ye taşıma ve arşivden sonra sayfa değişmeden güncellenir; 375 px'te taşma yok | fark eden pano | `gates/b/b15-pano-ilerlemesi.mjs` |
 | C1 | Genel bakıştaki her `data-metric` değeri, `gates/ref/`'teki **bağımsız** referans hesabın ham `localStorage`'dan bulduğu değere eşit | fark eden metrik | `gates/c/c01-genel-bakis-sozu.mjs` |
 | C2 | Her örnek panonun ölçüm ekranındaki her `data-metric` değeri (yüzdelikler, 12 hafta verim, akış verimi, tahmin p85 n=10) referansa eşit | fark eden metrik | `gates/c/c02-olcum-sozu.mjs` |
 | C3 | Her WIP kartın yaş rozeti (`data-value`, `data-level`) ve tarih riski referansa eşit | fark eden kart | `gates/c/c03-kart-rozet-sozu.mjs` |
