@@ -81,5 +81,15 @@
 <script src="js/ui/overview.js"></script>
 <script src="js/ui/metrics.js"></script>
 <script src="js/ui/app.js"></script>
+<script>
+/* Yalnız github.io önizlemesinde: örnek veri uyarısı. Yerelde ve ozel/ sürümünde çalışmaz. */
+if (/\.github\.io$/.test(location.hostname)) {
+  var strip = document.createElement('div');
+  strip.className = 'preview-strip';
+  strip.setAttribute('role', 'note');
+  strip.textContent = 'Önizleme: örnek veriyle çalışır. Yaptıkların yalnız bu tarayıcıda kalır, hiçbir yere gönderilmez.';
+  document.body.insertBefore(strip, document.body.firstChild);
+}
+</script>
 </body>
 </html>
