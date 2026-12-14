@@ -611,6 +611,18 @@
     buildShell();
     ui.toast.setUndo(function () { undo(); });
 
+    // Ozel veri (ozel/index.html yukler; public surumde root.AkisOzel yok, bu blok islemez). Yalniz ilk acilista.
+    if (root.AkisOzel && root.localStorage && !root.localStorage.getItem('akis-pano:ozel-yuklendi')) {
+      try {
+        var prevRaw = root.localStorage.getItem('akis-pano:v1');
+        if (prevRaw) root.localStorage.setItem('akis-pano:ice-aktarma-oncesi', prevRaw);
+        var mig = model.migrate(root.AkisOzel);
+        if (mig.ok) {
+          root.localStorage.setItem('akis-pano:v1', JSON.stringify(mig.workspace));
+          root.localStorage.setItem('akis-pano:ozel-yuklendi', '1');
+        }
+      } catch (e) { /* yukleme basarisizsa mevcut veri kalir */ }
+    }
     var loaded = persist.load();
     var ws, needSave = false, recovery = null;
     if (loaded.status === 'ok') ws = loaded.workspace;
